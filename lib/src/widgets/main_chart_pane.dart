@@ -24,17 +24,21 @@ class MainChartPane extends StatefulWidget {
     required this.viewPort,
     required this.onCrosshairXChange,
     this.crosshairXFromRight,
-    this.horizontalLinePrice,
-    this.horizontalLineColor = const Color(0xFFFFA500),
+    this.openingPriceHigh,
+    this.openingPriceLow,
+    this.openingPriceColor = const Color(0xFFFFA500),
   });
 
   final List<Candle> candles;
 
-  /// Price of the horizontal guide line, or null for no line.
-  final double? horizontalLinePrice;
+  /// Price of a horizontal line, or null for no line.
+  final double? openingPriceHigh;
 
-  /// Color of the horizontal guide line.
-  final Color horizontalLineColor;
+  /// Price of a second horizontal line, or null for no line.
+  final double? openingPriceLow;
+
+  /// Color of the horizontal lines.
+  final Color openingPriceColor;
 
   final CandlesticksController controller;
 
@@ -183,7 +187,8 @@ class _CandleSticksChartState extends State<MainChartPane> {
                     candlesLowPrice: newLow,
                     diableAnimation: isPriceScaled,
                     builder: (BuildContext context, double high, double low) {
-                      final linePrice = widget.horizontalLinePrice;
+                      final highLinePrice = widget.openingPriceHigh;
+                      final lowLinePrice = widget.openingPriceLow;
                       return Stack(
                         children: [
                           CandleStickWidget(
@@ -196,14 +201,24 @@ class _CandleSticksChartState extends State<MainChartPane> {
                             bullColor: style.candleBullColor,
                             priceScale: priceScale,
                           ),
-                          if (linePrice != null)
+                          if (highLinePrice != null)
                             Positioned.fill(
                               child: HorizontalPriceLine(
-                                price: linePrice,
+                                price: highLinePrice,
                                 high: high,
                                 low: low,
                                 priceScale: priceScale,
-                                color: widget.horizontalLineColor,
+                                color: widget.openingPriceColor,
+                              ),
+                            ),
+                          if (lowLinePrice != null)
+                            Positioned.fill(
+                              child: HorizontalPriceLine(
+                                price: lowLinePrice,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: widget.openingPriceColor,
                               ),
                             ),
                         ],

@@ -20,18 +20,22 @@ class ChartComposer extends StatefulWidget {
 
   final CandlesticksController controller;
 
-  /// Price of the horizontal guide line, or null for no line.
-  final double? horizontalLinePrice;
+  /// Price of a horizontal line, or null for no line.
+  final double? openingPriceHigh;
 
-  /// Color of the horizontal guide line.
-  final Color horizontalLineColor;
+  /// Price of a second horizontal line, or null for no line.
+  final double? openingPriceLow;
+
+  /// Color of the horizontal lines.
+  final Color openingPriceColor;
 
   const ChartComposer({
     super.key,
     required this.candles,
     required this.controller,
-    this.horizontalLinePrice,
-    this.horizontalLineColor = const Color(0xFFFFA500),
+    this.openingPriceHigh,
+    this.openingPriceLow,
+    this.openingPriceColor = const Color(0xFFFFA500),
   });
 
   @override
@@ -114,8 +118,9 @@ class _ChartComposerState extends State<ChartComposer> {
                                 viewPort: animatedViewport,
                                 onCrosshairXChange: onCrosshairXChange,
                                 crosshairXFromRight: crosshairXFromRight,
-                                horizontalLinePrice: widget.horizontalLinePrice,
-                                horizontalLineColor: widget.horizontalLineColor,
+                                openingPriceHigh: widget.openingPriceHigh,
+                                openingPriceLow: widget.openingPriceLow,
+                                openingPriceColor: widget.openingPriceColor,
                               ),
                             ),
                           ],
