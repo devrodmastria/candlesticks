@@ -9,6 +9,7 @@ import 'package:candlesticks/src/widgets/candle_stick_widget.dart';
 import 'package:candlesticks/src/widgets/candle_sticks_style_provider.dart';
 import 'package:candlesticks/src/widgets/gesture_handler/gesture_handler.dart';
 import 'package:candlesticks/src/widgets/high_low_animator.dart';
+import 'package:candlesticks/src/widgets/horizontal_price_line.dart';
 import 'package:candlesticks/src/widgets/hovered_candle_info_bar.dart';
 import 'package:candlesticks/src/widgets/volume_widget.dart';
 import 'package:flutter/material.dart';
@@ -23,9 +24,17 @@ class MainChartPane extends StatefulWidget {
     required this.viewPort,
     required this.onCrosshairXChange,
     this.crosshairXFromRight,
+    this.horizontalLinePrice,
+    this.horizontalLineColor = const Color(0xFFFFA500),
   });
 
   final List<Candle> candles;
+
+  /// Price of the horizontal guide line, or null for no line.
+  final double? horizontalLinePrice;
+
+  /// Color of the horizontal guide line.
+  final Color horizontalLineColor;
 
   final CandlesticksController controller;
 
@@ -174,15 +183,30 @@ class _CandleSticksChartState extends State<MainChartPane> {
                     candlesLowPrice: newLow,
                     diableAnimation: isPriceScaled,
                     builder: (BuildContext context, double high, double low) {
-                      return CandleStickWidget(
-                        candles: widget.candles,
-                        candleWidth: widget.viewPort.candleWidth,
-                        index: widget.viewPort.scrollIndex,
-                        high: high,
-                        low: low,
-                        bearColor: style.candleBearColor,
-                        bullColor: style.candleBullColor,
-                        priceScale: priceScale,
+                      final linePrice = widget.horizontalLinePrice;
+                      return Stack(
+                        children: [
+                          CandleStickWidget(
+                            candles: widget.candles,
+                            candleWidth: widget.viewPort.candleWidth,
+                            index: widget.viewPort.scrollIndex,
+                            high: high,
+                            low: low,
+                            bearColor: style.candleBearColor,
+                            bullColor: style.candleBullColor,
+                            priceScale: priceScale,
+                          ),
+                          if (linePrice != null)
+                            Positioned.fill(
+                              child: HorizontalPriceLine(
+                                price: linePrice,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: widget.horizontalLineColor,
+                              ),
+                            ),
+                        ],
                       );
                     },
                   ),

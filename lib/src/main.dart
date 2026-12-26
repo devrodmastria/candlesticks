@@ -67,6 +67,16 @@ class Candlesticks extends StatefulWidget {
   /// [CandleSticksStyle.light] based on the current [ThemeData.brightness].
   final CandleSticksStyle? style;
 
+  /// Price where a horizontal guide line is drawn across the chart, or null for no line.
+  ///
+  /// The line is placed with the chart's own price scale, so it stays on this
+  /// price when the chart is zoomed or scrolled. Prices outside the visible
+  /// range are not drawn.
+  final double? horizontalLinePrice;
+
+  /// Color of the horizontal guide line.
+  final Color horizontalLineColor;
+
   /// Controller used to read or update the chart viewport.
   ///
   /// If this is null, the widget creates and manages an internal controller.
@@ -83,6 +93,8 @@ class Candlesticks extends StatefulWidget {
     this.loadingWidget,
     this.controller,
     this.style,
+    this.horizontalLinePrice,
+    this.horizontalLineColor = const Color(0xFFFFA500),
   }) : assert(
           candles.length == 0 || candles.length > 1,
           'Please provide at least 2 candles',
@@ -168,6 +180,8 @@ class _CandlesticksState extends State<Candlesticks> {
           : ChartComposer(
               controller: _controller,
               candles: widget.candles,
+              horizontalLinePrice: widget.horizontalLinePrice,
+              horizontalLineColor: widget.horizontalLineColor,
             ),
     );
   }
