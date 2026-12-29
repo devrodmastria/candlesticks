@@ -58,7 +58,7 @@ class MainChartPane extends StatefulWidget {
 
 class _CandleSticksChartState extends State<MainChartPane> {
   final cache = MinMaxCache();
-  PriceScale priceScale = log10PriceScale;
+  PriceScale priceScale = linearPriceScale;
 
   @override
   void initState() {

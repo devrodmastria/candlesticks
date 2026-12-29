@@ -285,34 +285,6 @@ class _DesktopGestureHandlerState extends State<DesktopGestureHandler> {
                     child: const Text('A'),
                   ),
                 ),
-                SizedBox(
-                  width: 22,
-                  height: 22,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: widget.priceScale == log10PriceScale
-                          ? style.scaleButtonActiveBackgroundColor
-                          : style.scaleButtonInactiveBackgroundColor,
-                      foregroundColor: widget.priceScale == log10PriceScale
-                          ? style.scaleButtonActiveTextColor
-                          : style.scaleButtonInactiveTextColor,
-                      padding: EdgeInsets.zero,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(3),
-                      ),
-                    ),
-                    onPressed: () {
-                      widget.onPriceScaleToggle();
-                      setState(
-                        () {
-                          manualScaleHigh = null;
-                          manualScaleLow = null;
-                        },
-                      );
-                    },
-                    child: const Text('L'),
-                  ),
-                ),
               ],
             ),
           ),
