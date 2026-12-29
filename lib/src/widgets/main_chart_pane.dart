@@ -73,6 +73,13 @@ class _CandleSticksChartState extends State<MainChartPane> {
     cache.updateCandles(widget.candles);
   }
 
+  /// The opening-range high or low closest to [close], or null when neither is set.
+  double? _closestOpeningPrice(double close) {
+    final candidates = [widget.openingPriceHigh, widget.openingPriceLow].whereType<double>();
+    if (candidates.isEmpty) return null;
+    return candidates.reduce((a, b) => (a - close).abs() <= (b - close).abs() ? a : b);
+  }
+
   void onPriceScaleToggle() {
     setState(() {
       if (priceScale == log10PriceScale) {
@@ -125,6 +132,13 @@ class _CandleSticksChartState extends State<MainChartPane> {
 
         double candlesHighPrice = minMax.maxHigh;
         double candlesLowPrice = minMax.minLow;
+
+        // Keep the opening-range line closest to the newest close inside the auto-scaled range.
+        final anchorPrice = widget.candles.isEmpty ? null : _closestOpeningPrice(widget.candles.first.close);
+        if (anchorPrice != null) {
+          if (anchorPrice > candlesHighPrice) candlesHighPrice = anchorPrice;
+          if (anchorPrice < candlesLowPrice) candlesLowPrice = anchorPrice;
+        }
 
         final paddedPrice = priceScale.addPadding(
           low: candlesLowPrice,
