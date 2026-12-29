@@ -77,8 +77,11 @@ class Candlesticks extends StatefulWidget {
   /// Price of a second horizontal line, or null for no line. Drawn like [openingPriceHigh].
   final double? openingPriceLow;
 
-  /// Color of the horizontal lines at [openingPriceHigh] and [openingPriceLow].
-  final Color openingPriceColor;
+  /// Color of the line at [openingPriceHigh].
+  final Color openingPriceHighColor;
+
+  /// Color of the line at [openingPriceLow].
+  final Color openingPriceLowColor;
 
   /// Controller used to read or update the chart viewport.
   ///
@@ -98,7 +101,8 @@ class Candlesticks extends StatefulWidget {
     this.style,
     this.openingPriceHigh,
     this.openingPriceLow,
-    this.openingPriceColor = const Color(0xFFFFA500),
+    this.openingPriceHighColor = Colors.purple,
+    this.openingPriceLowColor = const Color(0xFFFFA500),
   }) : assert(
           candles.length == 0 || candles.length > 1,
           'Please provide at least 2 candles',
@@ -186,7 +190,8 @@ class _CandlesticksState extends State<Candlesticks> {
               candles: widget.candles,
               openingPriceHigh: widget.openingPriceHigh,
               openingPriceLow: widget.openingPriceLow,
-              openingPriceColor: widget.openingPriceColor,
+              openingPriceHighColor: widget.openingPriceHighColor,
+              openingPriceLowColor: widget.openingPriceLowColor,
             ),
     );
   }

@@ -26,8 +26,11 @@ class ChartComposer extends StatefulWidget {
   /// Price of a second horizontal line, or null for no line.
   final double? openingPriceLow;
 
-  /// Color of the horizontal lines.
-  final Color openingPriceColor;
+  /// Color of the line at [openingPriceHigh].
+  final Color openingPriceHighColor;
+
+  /// Color of the line at [openingPriceLow].
+  final Color openingPriceLowColor;
 
   const ChartComposer({
     super.key,
@@ -35,7 +38,8 @@ class ChartComposer extends StatefulWidget {
     required this.controller,
     this.openingPriceHigh,
     this.openingPriceLow,
-    this.openingPriceColor = const Color(0xFFFFA500),
+    this.openingPriceHighColor = Colors.purple,
+    this.openingPriceLowColor = const Color(0xFFFFA500),
   });
 
   @override
@@ -120,7 +124,8 @@ class _ChartComposerState extends State<ChartComposer> {
                                 crosshairXFromRight: crosshairXFromRight,
                                 openingPriceHigh: widget.openingPriceHigh,
                                 openingPriceLow: widget.openingPriceLow,
-                                openingPriceColor: widget.openingPriceColor,
+                                openingPriceHighColor: widget.openingPriceHighColor,
+                                openingPriceLowColor: widget.openingPriceLowColor,
                               ),
                             ),
                           ],

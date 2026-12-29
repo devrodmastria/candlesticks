@@ -26,7 +26,8 @@ class MainChartPane extends StatefulWidget {
     this.crosshairXFromRight,
     this.openingPriceHigh,
     this.openingPriceLow,
-    this.openingPriceColor = const Color(0xFFFFA500),
+    this.openingPriceHighColor = Colors.purple,
+    this.openingPriceLowColor = const Color(0xFFFFA500),
   });
 
   final List<Candle> candles;
@@ -37,8 +38,11 @@ class MainChartPane extends StatefulWidget {
   /// Price of a second horizontal line, or null for no line.
   final double? openingPriceLow;
 
-  /// Color of the horizontal lines.
-  final Color openingPriceColor;
+  /// Color of the line at [openingPriceHigh].
+  final Color openingPriceHighColor;
+
+  /// Color of the line at [openingPriceLow].
+  final Color openingPriceLowColor;
 
   final CandlesticksController controller;
 
@@ -208,7 +212,7 @@ class _CandleSticksChartState extends State<MainChartPane> {
                                 high: high,
                                 low: low,
                                 priceScale: priceScale,
-                                color: widget.openingPriceColor,
+                                color: widget.openingPriceHighColor,
                               ),
                             ),
                           if (lowLinePrice != null)
@@ -218,7 +222,7 @@ class _CandleSticksChartState extends State<MainChartPane> {
                                 high: high,
                                 low: low,
                                 priceScale: priceScale,
-                                color: widget.openingPriceColor,
+                                color: widget.openingPriceLowColor,
                               ),
                             ),
                         ],
