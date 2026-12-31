@@ -1,4 +1,5 @@
 import 'package:candlesticks/src/constant/view_constants.dart';
+import 'package:candlesticks/src/widgets/vwap_line.dart';
 import 'package:candlesticks/src/controller/candlesticks_controller.dart';
 import 'package:candlesticks/src/controller/candlesticks_viewport.dart';
 import 'package:candlesticks/src/data/minmax_cache.dart';
@@ -23,6 +24,7 @@ class MainChartPane extends StatefulWidget {
     required this.viewPort,
     required this.onCrosshairXChange,
     this.crosshairXFromRight,
+    this.vwap,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -32,6 +34,9 @@ class MainChartPane extends StatefulWidget {
   final List<Candle> candles;
 
   /// Price of a horizontal line, or null for no line.
+  /// VWAP value per candle, in the same order as [candles]. Drawn as a dashed red line, or null for no line.
+  final List<double>? vwap;
+
   final double? openingPriceHigh;
 
   /// Price of a second horizontal line, or null for no line.
@@ -204,6 +209,17 @@ class _CandleSticksChartState extends State<MainChartPane> {
                             bullColor: style.candleBullColor,
                             priceScale: priceScale,
                           ),
+                          if (widget.vwap != null)
+                            Positioned.fill(
+                              child: VwapLine(
+                                vwap: widget.vwap!,
+                                scrollIndex: widget.viewPort.scrollIndex,
+                                candleWidth: widget.viewPort.candleWidth,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                              ),
+                            ),
                           if (highLinePrice != null)
                             Positioned.fill(
                               child: HorizontalPriceLine(

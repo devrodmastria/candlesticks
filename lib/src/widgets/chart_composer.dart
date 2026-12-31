@@ -21,6 +21,9 @@ class ChartComposer extends StatefulWidget {
   final CandlesticksController controller;
 
   /// Price of a horizontal line, or null for no line.
+  /// VWAP value per candle, in the same order as [candles]. Drawn as a dashed red line, or null for no line.
+  final List<double>? vwap;
+
   final double? openingPriceHigh;
 
   /// Price of a second horizontal line, or null for no line.
@@ -36,6 +39,7 @@ class ChartComposer extends StatefulWidget {
     super.key,
     required this.candles,
     required this.controller,
+    this.vwap,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -122,6 +126,7 @@ class _ChartComposerState extends State<ChartComposer> {
                                 viewPort: animatedViewport,
                                 onCrosshairXChange: onCrosshairXChange,
                                 crosshairXFromRight: crosshairXFromRight,
+                                vwap: widget.vwap,
                                 openingPriceHigh: widget.openingPriceHigh,
                                 openingPriceLow: widget.openingPriceLow,
                                 openingPriceHighColor: widget.openingPriceHighColor,

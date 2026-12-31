@@ -72,6 +72,9 @@ class Candlesticks extends StatefulWidget {
   /// The line is placed with the chart's own price scale, so it stays on this
   /// price when the chart is zoomed or scrolled. Prices outside the visible
   /// range are not drawn.
+  /// VWAP value per candle, in the same order as [candles]. Drawn as a dashed red line, or null for no line.
+  final List<double>? vwap;
+
   final double? openingPriceHigh;
 
   /// Price of a second horizontal line, or null for no line. Drawn like [openingPriceHigh].
@@ -99,6 +102,7 @@ class Candlesticks extends StatefulWidget {
     this.loadingWidget,
     this.controller,
     this.style,
+    this.vwap,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -188,6 +192,7 @@ class _CandlesticksState extends State<Candlesticks> {
           : ChartComposer(
               controller: _controller,
               candles: widget.candles,
+              vwap: widget.vwap,
               openingPriceHigh: widget.openingPriceHigh,
               openingPriceLow: widget.openingPriceLow,
               openingPriceHighColor: widget.openingPriceHighColor,
