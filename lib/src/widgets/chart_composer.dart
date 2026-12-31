@@ -30,6 +30,12 @@ class ChartComposer extends StatefulWidget {
   /// Lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
   final List<double>? vwapLower;
 
+  /// Outer upper VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapOuterUpper;
+
+  /// Outer lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapOuterLower;
+
   final double? openingPriceHigh;
 
   /// Price of a second horizontal line, or null for no line.
@@ -48,6 +54,8 @@ class ChartComposer extends StatefulWidget {
     this.vwap,
     this.vwapUpper,
     this.vwapLower,
+    this.vwapOuterUpper,
+    this.vwapOuterLower,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -137,6 +145,8 @@ class _ChartComposerState extends State<ChartComposer> {
                                 vwap: widget.vwap,
                                 vwapUpper: widget.vwapUpper,
                                 vwapLower: widget.vwapLower,
+                                vwapOuterUpper: widget.vwapOuterUpper,
+                                vwapOuterLower: widget.vwapOuterLower,
                                 openingPriceHigh: widget.openingPriceHigh,
                                 openingPriceLow: widget.openingPriceLow,
                                 openingPriceHighColor: widget.openingPriceHighColor,

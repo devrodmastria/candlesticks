@@ -27,6 +27,8 @@ class MainChartPane extends StatefulWidget {
     this.vwap,
     this.vwapUpper,
     this.vwapLower,
+    this.vwapOuterUpper,
+    this.vwapOuterLower,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -44,6 +46,12 @@ class MainChartPane extends StatefulWidget {
 
   /// Lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
   final List<double>? vwapLower;
+
+  /// Outer upper VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapOuterUpper;
+
+  /// Outer lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapOuterLower;
 
   final double? openingPriceHigh;
 
@@ -244,6 +252,30 @@ class _CandleSticksChartState extends State<MainChartPane> {
                             Positioned.fill(
                               child: VwapLine(
                                 vwap: widget.vwapLower!,
+                                scrollIndex: widget.viewPort.scrollIndex,
+                                candleWidth: widget.viewPort.candleWidth,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: Colors.black,
+                              ),
+                            ),
+                          if (widget.vwapOuterUpper != null)
+                            Positioned.fill(
+                              child: VwapLine(
+                                vwap: widget.vwapOuterUpper!,
+                                scrollIndex: widget.viewPort.scrollIndex,
+                                candleWidth: widget.viewPort.candleWidth,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: Colors.black,
+                              ),
+                            ),
+                          if (widget.vwapOuterLower != null)
+                            Positioned.fill(
+                              child: VwapLine(
+                                vwap: widget.vwapOuterLower!,
                                 scrollIndex: widget.viewPort.scrollIndex,
                                 candleWidth: widget.viewPort.candleWidth,
                                 high: high,
