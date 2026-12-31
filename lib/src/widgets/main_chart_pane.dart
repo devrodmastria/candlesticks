@@ -109,13 +109,10 @@ class _CandleSticksChartState extends State<MainChartPane> {
         final int candlesEndIndex =
             widget.controller.lastVisibleCandleIndexFor(widget.viewPort);
 
-        final List<Candle> inRangeCandles = widget.candles
-            .getRange(candlesStartIndex, candlesEndIndex + 1)
-            .toList();
-
+        // Only the first and last visible dates are needed, so read them by index instead of copying the list.
         final RangeMinMax minMax = cache.queryByTime(
-          inRangeCandles.first.date,
-          inRangeCandles.last.date,
+          widget.candles[candlesStartIndex].date,
+          widget.candles[candlesEndIndex].date,
         );
 
         double candlesHighPrice = minMax.maxHigh;
