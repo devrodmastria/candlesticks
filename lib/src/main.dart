@@ -75,6 +75,12 @@ class Candlesticks extends StatefulWidget {
   /// VWAP value per candle, in the same order as [candles]. Drawn as a dashed red line, or null for no line.
   final List<double>? vwap;
 
+  /// Upper VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapUpper;
+
+  /// Lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapLower;
+
   final double? openingPriceHigh;
 
   /// Price of a second horizontal line, or null for no line. Drawn like [openingPriceHigh].
@@ -103,6 +109,8 @@ class Candlesticks extends StatefulWidget {
     this.controller,
     this.style,
     this.vwap,
+    this.vwapUpper,
+    this.vwapLower,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -193,6 +201,8 @@ class _CandlesticksState extends State<Candlesticks> {
               controller: _controller,
               candles: widget.candles,
               vwap: widget.vwap,
+              vwapUpper: widget.vwapUpper,
+              vwapLower: widget.vwapLower,
               openingPriceHigh: widget.openingPriceHigh,
               openingPriceLow: widget.openingPriceLow,
               openingPriceHighColor: widget.openingPriceHighColor,

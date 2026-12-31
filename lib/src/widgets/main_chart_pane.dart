@@ -25,6 +25,8 @@ class MainChartPane extends StatefulWidget {
     required this.onCrosshairXChange,
     this.crosshairXFromRight,
     this.vwap,
+    this.vwapUpper,
+    this.vwapLower,
     this.openingPriceHigh,
     this.openingPriceLow,
     this.openingPriceHighColor = Colors.purple,
@@ -36,6 +38,12 @@ class MainChartPane extends StatefulWidget {
   /// Price of a horizontal line, or null for no line.
   /// VWAP value per candle, in the same order as [candles]. Drawn as a dashed red line, or null for no line.
   final List<double>? vwap;
+
+  /// Upper VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapUpper;
+
+  /// Lower VWAP band per candle, in the same order as [candles]. Drawn as a dashed black line, or null for no line.
+  final List<double>? vwapLower;
 
   final double? openingPriceHigh;
 
@@ -218,6 +226,30 @@ class _CandleSticksChartState extends State<MainChartPane> {
                                 high: high,
                                 low: low,
                                 priceScale: priceScale,
+                              ),
+                            ),
+                          if (widget.vwapUpper != null)
+                            Positioned.fill(
+                              child: VwapLine(
+                                vwap: widget.vwapUpper!,
+                                scrollIndex: widget.viewPort.scrollIndex,
+                                candleWidth: widget.viewPort.candleWidth,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: Colors.black,
+                              ),
+                            ),
+                          if (widget.vwapLower != null)
+                            Positioned.fill(
+                              child: VwapLine(
+                                vwap: widget.vwapLower!,
+                                scrollIndex: widget.viewPort.scrollIndex,
+                                candleWidth: widget.viewPort.candleWidth,
+                                high: high,
+                                low: low,
+                                priceScale: priceScale,
+                                color: Colors.black,
                               ),
                             ),
                           if (highLinePrice != null)
