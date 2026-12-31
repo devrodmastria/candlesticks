@@ -1,10 +1,8 @@
-import 'dart:math' as math;
 
 import 'package:candlesticks/src/controller/candlesticks_viewport.dart';
 import 'package:candlesticks/src/models/candle.dart';
 import 'package:candlesticks/src/models/candle_sticks_style.dart';
 import 'package:candlesticks/src/widgets/candle_sticks_style_provider.dart';
-import 'package:candlesticks/src/widgets/dash_line_painter.dart';
 import 'package:flutter/material.dart';
 
 /// Draws the horizontal time axis at the bottom of the chart.
@@ -48,8 +46,6 @@ class TimeAxis extends StatelessWidget {
     this.crosshairXFromRight,
   });
 
-  static const double _crosshairTextWidth = 120;
-  static const double _crosshairTextHeight = 20;
   static const double _fontSize = 12;
 
   final List<Candle> candles;
@@ -374,69 +370,6 @@ class TimeAxis extends StatelessWidget {
     );
   }
 
-  int _nearestCandleIndexAtX(double xFromRight) {
-    return (viewport.scrollIndex + xFromRight / viewport.candleWidth - 0.5)
-        .round();
-  }
-
-  /// Builds the vertical crosshair line and the hovered date label.
-  ///
-  /// The available height comes from [LayoutBuilder], so the widget does not
-  /// need a separate `maxHeight` parameter.
-  Widget _buildCrosshair({
-    required CandleSticksStyle style,
-    required double xFromRight,
-    required double height,
-  }) {
-    final int candleIndex = _nearestCandleIndexAtX(xFromRight);
-
-    final DateTime date = _dateAtCandleIndex(
-      candleIndex: candleIndex,
-      candleDuration: _candleDuration(),
-    );
-
-    return Positioned(
-      bottom: 0,
-      right: math.max(xFromRight - _crosshairTextWidth / 2, 0),
-      child: Column(
-        children: <Widget>[
-          Padding(
-            padding: EdgeInsets.only(
-              left: xFromRight > _crosshairTextWidth / 2
-                  ? 0
-                  : (_crosshairTextWidth / 2 - xFromRight) * 2,
-            ),
-            child: CustomPaint(
-              size: Size(1, height),
-              painter: DashLinePainter(
-                direction: Axis.vertical,
-                color: style.crosshairLineColor,
-              ),
-            ),
-          ),
-          Container(
-            width: _crosshairTextWidth,
-            height: _crosshairTextHeight,
-            color: style.crosshairLabelBackgroundColor,
-            alignment: Alignment.center,
-            child: Text(
-              _formatCrosshairDate(date),
-              style: TextStyle(
-                color: style.crosshairLabelTextColor,
-                fontSize: _fontSize,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  String _formatCrosshairDate(DateTime date) {
-    return '${date.year}-${_twoDigits(date.month)}-${_twoDigits(date.day)} '
-        '${_twoDigits(date.hour)}:${_twoDigits(date.minute)}';
-  }
-
   String _twoDigits(int value) {
     return value.toString().padLeft(2, '0');
   }
@@ -475,12 +408,6 @@ class TimeAxis extends StatelessWidget {
               style: style,
               width: constraints.maxWidth,
             ),
-            if (crosshairXFromRight != null)
-              _buildCrosshair(
-                style: style,
-                xFromRight: crosshairXFromRight!,
-                height: constraints.maxHeight,
-              ),
           ],
         );
       },

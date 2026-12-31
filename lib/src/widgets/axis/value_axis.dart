@@ -3,7 +3,6 @@ import 'package:candlesticks/src/models/candle.dart';
 import 'package:candlesticks/src/models/price_scale.dart';
 import 'package:candlesticks/src/utils/helper_functions.dart';
 import 'package:candlesticks/src/widgets/candle_sticks_style_provider.dart';
-import 'package:candlesticks/src/widgets/dash_line_painter.dart';
 import 'package:flutter/material.dart';
 
 class ValueAxis extends StatefulWidget {
@@ -44,22 +43,8 @@ class _PriceColumnState extends State<ValueAxis> {
             widget.chartHeight;
   }
 
-  double _yToPrice(double y) {
-    final transformedHigh = widget.priceScale.transform(widget.high);
-    final transformedLow = widget.priceScale.transform(widget.low);
-
-    final transformedPrice = transformedHigh -
-        (y / widget.chartHeight) * (transformedHigh - transformedLow);
-
-    return widget.priceScale.inverse(transformedPrice);
-  }
-
   double calculatePriceIndicatorTopPadding() {
     return _priceToY(widget.lastCandle.close) - 10;
-  }
-
-  String calculateHoveredNumber(double crosshairY) {
-    return HelperFunctions.priceToString(_yToPrice(crosshairY));
   }
 
   @override
@@ -191,35 +176,6 @@ class _PriceColumnState extends State<ValueAxis> {
             ),
           ],
         ),
-        if (widget.crosshairY != null)
-          Positioned(
-            top: widget.crosshairY! - 10,
-            child: Row(
-              children: [
-                CustomPaint(
-                  size: Size(widget.width - PRICE_BAR_WIDTH, 1),
-                  painter: DashLinePainter(
-                    direction: Axis.horizontal,
-                    color: style.crosshairLineColor,
-                  ),
-                ),
-                Container(
-                  color: style.crosshairLabelBackgroundColor,
-                  width: PRICE_BAR_WIDTH,
-                  height: 20,
-                  child: Center(
-                    child: Text(
-                      calculateHoveredNumber(widget.crosshairY!),
-                      style: TextStyle(
-                        color: style.crosshairLabelTextColor,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
       ],
     );
   }

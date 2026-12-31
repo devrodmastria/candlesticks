@@ -10,7 +10,6 @@ import 'package:candlesticks/src/widgets/candle_sticks_style_provider.dart';
 import 'package:candlesticks/src/widgets/gesture_handler/gesture_handler.dart';
 import 'package:candlesticks/src/widgets/high_low_animator.dart';
 import 'package:candlesticks/src/widgets/horizontal_price_line.dart';
-import 'package:candlesticks/src/widgets/hovered_candle_info_bar.dart';
 import 'package:candlesticks/src/widgets/volume_widget.dart';
 import 'package:flutter/material.dart';
 
@@ -88,17 +87,6 @@ class _CandleSticksChartState extends State<MainChartPane> {
         priceScale = log10PriceScale;
       }
     });
-  }
-
-  int _nearestCandleIndexAtX(double xFromRight) {
-    if (widget.candles.isEmpty) return 0;
-
-    return (widget.viewPort.scrollIndex +
-            xFromRight / widget.viewPort.candleWidth -
-            0.5)
-        .round()
-        .clamp(0, widget.candles.length - 1)
-        .toInt();
   }
 
   @override
@@ -242,17 +230,6 @@ class _CandleSticksChartState extends State<MainChartPane> {
                         ],
                       );
                     },
-                  ),
-                ),
-                Positioned(
-                  top: 4,
-                  left: 12,
-                  child: HoveredCandleInfoBar(
-                    currentCandle: widget.crosshairXFromRight == null
-                        ? null
-                        : widget.candles[_nearestCandleIndexAtX(
-                            widget.crosshairXFromRight!,
-                          )],
                   ),
                 ),
               ],

@@ -54,19 +54,6 @@ class _DesktopGestureHandlerState extends State<DesktopGestureHandler> {
   double scrollIndexWhenUserStartsDragging = -10;
   double mouseXpositionWhenUserStartsDragging = 0;
 
-  void _onMouseExit(PointerEvent details) {
-    widget.onCrosshairXChange(null);
-    setState(() {
-      crosshairY = null;
-    });
-  }
-
-  void _onMouseHover(PointerEvent details) {
-    widget.onCrosshairXChange(details.localPosition.dx);
-    setState(() {
-      crosshairY = details.localPosition.dy;
-    });
-  }
 
   void onScaleUpdate(double scale) {
     widget.controller.zoomBy((1 + scale / 200));
@@ -204,14 +191,11 @@ class _DesktopGestureHandlerState extends State<DesktopGestureHandler> {
                   );
                 }
               }
-              _onMouseHover(pointerSignal);
             },
             child: MouseRegion(
               cursor: isDragging
                   ? SystemMouseCursors.grabbing
                   : SystemMouseCursors.precise,
-              onHover: _onMouseHover,
-              onExit: _onMouseExit,
               child: GestureDetector(
                 behavior: HitTestBehavior.translucent,
                 onPanUpdate: (update) {
